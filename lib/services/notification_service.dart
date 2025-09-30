@@ -66,7 +66,7 @@ class NotificationService {
     try {
       await _notifications.show(
         0,
-        '20-20-20护眼提醒',
+        '护眼提醒',
         '休息时间结束，开始工作吧！',
         notificationDetails,
       );
@@ -100,7 +100,7 @@ class NotificationService {
     try {
       await _notifications.show(
         1,
-        '20-20-20护眼提醒',
+        '护眼提醒',
         '工作时间结束，该休息一下了！看看20英尺外的景物。',
         notificationDetails,
       );

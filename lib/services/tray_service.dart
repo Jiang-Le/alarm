@@ -21,15 +21,15 @@ class TrayService {
     try {
       // 初始化系统托盘
       await _systemTray.initSystemTray(
-        title: "20-20-20护眼提醒",
         iconPath: _getTrayIconPath(),
       );
 
       // 设置初始化标志
       _isInitialized = true;
       
-      // 设置托盘菜单
+      // 设置托盘菜单和标题
       await _updateTrayMenu();
+      await _updateTrayTitle();
       
       // 设置左键点击事件
       _systemTray.registerSystemTrayEventHandler((eventName) {
@@ -83,10 +83,6 @@ class TrayService {
     await menu.buildFrom([
       MenuItemLabel(
         label: '状态: ${state.statusText}',
-        enabled: false,
-      ),
-      MenuItemLabel(
-        label: '剩余: ${state.formattedTime}',
         enabled: false,
       ),
       MenuSeparator(),
@@ -151,8 +147,23 @@ class TrayService {
   }
 
   void _onTimerStateChanged() {
-    // 当计时器状态改变时更新托盘菜单
+    // 当计时器状态改变时更新托盘菜单和标题
     _updateTrayMenu();
+    _updateTrayTitle();
+  }
+
+  Future<void> _updateTrayTitle() async {
+    if (!_isInitialized || _timerService == null) return;
+
+    final state = _timerService!.state;
+    
+    // 根据计时器状态更新托盘标题
+    String title = "";
+    if (state.status == TimerStatus.working || state.status == TimerStatus.resting) {
+      title = state.formattedTime;
+    }
+    
+    await _systemTray.setTitle(title);
   }
 
   Future<void> dispose() async {
