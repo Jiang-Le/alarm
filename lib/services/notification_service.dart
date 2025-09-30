@@ -47,11 +47,14 @@ class NotificationService {
 
     print('🔔 发送工作通知...');
 
-    const notificationDetails = NotificationDetails(
+    final notificationDetails = NotificationDetails(
       macOS: DarwinNotificationDetails(
-        presentAlert: true,
+        presentAlert: false,
+        presentBanner: true,
+        presentList: false,
         presentBadge: true,
         presentSound: true,
+        interruptionLevel: InterruptionLevel.active,
         sound: 'default',
         subtitle: '护眼提醒',
         threadIdentifier: 'eye_care_timer',
@@ -81,11 +84,14 @@ class NotificationService {
 
     print('🔔 发送休息通知...');
 
-    const notificationDetails = NotificationDetails(
+    final notificationDetails = NotificationDetails(
       macOS: DarwinNotificationDetails(
-        presentAlert: true,
+        presentAlert: false,
+        presentBanner: true,
+        presentList: false,
         presentBadge: true,
         presentSound: true,
+        interruptionLevel: InterruptionLevel.active,
         sound: 'default',
         subtitle: '护眼提醒',
         threadIdentifier: 'eye_care_timer',
@@ -178,11 +184,14 @@ class NotificationService {
     
     print('🧪 发送测试通知...');
 
-    const notificationDetails = NotificationDetails(
+    final notificationDetails = NotificationDetails(
       macOS: DarwinNotificationDetails(
-        presentAlert: true,
+        presentAlert: false,
+        presentBanner: true,
+        presentList: false,
         presentBadge: true,
         presentSound: true,
+        interruptionLevel: InterruptionLevel.active,
         sound: 'default',
         subtitle: '测试通知',
         threadIdentifier: 'test_notification',
