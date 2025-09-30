@@ -55,3 +55,4 @@ alwaysApply: true
 ```
 
 ## 项目信息：
+都是用flutter build macos构建，不要执行flutter run
