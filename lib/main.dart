@@ -30,7 +30,18 @@ void main() async {
   // 初始化通知服务
   final notificationService = NotificationService();
   await notificationService.initialize();
-  await notificationService.requestPermissions();
+  
+  // 请求通知权限，但不阻塞应用启动
+  try {
+    final permissionGranted = await notificationService.requestPermissions();
+    if (permissionGranted) {
+      print('✅ 通知权限授权成功');
+    } else {
+      print('⚠️ 通知权限未授权，用户可以稍后在设置中手动授权');
+    }
+  } catch (e) {
+    print('❌ 请求通知权限时出错: $e');
+  }
   
   runApp(const EyeCareApp());
 }
